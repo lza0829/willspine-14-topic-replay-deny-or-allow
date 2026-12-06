@@ -108,5 +108,20 @@ def init_schema(conn: sqlite3.Connection) -> None:
           projection TEXT NOT NULL,
           at TEXT NOT NULL
         );
+        -- 历史收条主题索引：收条⋈投递的实时视图，按端+主题聚合成功送达。
+        -- 视图始终由真实表推导，不手工维护，避免互证投影那种可撒谎的旁路态。
+        -- 主题再欠听法=历史索引 时，冲投/半投收口的唯一裁决依据。
+        CREATE VIEW IF NOT EXISTS topic_receipt_index AS
+        SELECT d.device_id AS device_id,
+               d.topic AS topic,
+               COUNT(r.id) AS success_count,
+               MIN(r.id) AS first_receipt_id,
+               MAX(r.id) AS last_receipt_id,
+               MIN(r.at) AS first_at,
+               MAX(r.at) AS last_at
+        FROM receipts r
+        JOIN deliveries d ON d.id = r.delivery_id
+        WHERE r.code = 'OK' AND d.state = '已投'
+        GROUP BY d.device_id, d.topic;
         """
     )

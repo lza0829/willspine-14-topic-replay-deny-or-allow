@@ -13,6 +13,13 @@ export function formatResult(data) {
   if (data.结果 != null) lines.push(`结果：${data.结果}`);
   if (data.说明 != null) lines.push(`说明：${data.说明}`);
   if (data.原因 != null) lines.push(`原因：${data.原因}`);
+  if (data.听法 != null) lines.push(`主题再欠听法：${data.听法}`);
+  if (data.历史索引 && typeof data.历史索引 === "object" && data.历史索引.topic) {
+    const h = data.历史索引;
+    lines.push(
+      `历史索引：${h.topic} · 成功${h.success_count}张 · 收条${h.first_receipt_id}~${h.last_receipt_id} · 首${h.first_at}`
+    );
+  }
 
   if (data.旧会话 != null) lines.push(`旧会话：${data.旧会话}`);
   if (data.新会话 && typeof data.新会话 === "object") {

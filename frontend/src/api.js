@@ -25,6 +25,7 @@ export const api = {
   reconnect: (body) => req("/重连口", { method: "POST", body: JSON.stringify(body) }),
   policy: () => req("/规钉页"),
   setPolicy: (body) => req("/规钉页", { method: "POST", body: JSON.stringify(body) }),
+  topicIndex: (id) => req(id == null ? "/主题索引" : "/主题索引?端ID=" + id),
   half: (id) => req(id == null ? "/半投途" : "/半投途?端ID=" + id),
   halfStart: (body) => req("/半投途/起", { method: "POST", body: JSON.stringify(body) }),
   halfFinish: (body) => req("/半投途/收", { method: "POST", body: JSON.stringify(body) }),

@@ -43,6 +43,7 @@ class PolicyIn(BaseModel):
     自动投递: str | None = None
     重连作废: str | None = None
     冻结: str | None = None
+    主题再欠听法: str | None = None
 
 
 class HalfStartIn(BaseModel):
@@ -133,7 +134,13 @@ def policy_set(body: PolicyIn):
         auto_fire=body.自动投递,
         void_on_reconnect=body.重连作废,
         freeze=body.冻结,
+        topic_replay_listen=body.主题再欠听法,
     )
+
+
+@router.get("/主题索引")
+def topic_index(端ID: int | None = None):
+    return {"列表": S.list_topic_index(端ID), "听法": S.resolve_replay_listen(S.get_policy())}
 
 
 @router.get("/半投途")
